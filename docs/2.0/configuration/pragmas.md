@@ -605,6 +605,14 @@ By default, DuckDB uses a temporary directory named `⟨database_file_name⟩.tm
 SET temp_directory = '/path/to/temp_dir.tmp/';
 ```
 
+Temporary files are written with buffered I/O by default. To bypass the operating system's page cache, set `temp_file_io_mode` to `DIRECT_IO`:
+
+```sql
+SET temp_file_io_mode = 'DIRECT_IO';
+```
+
+The setting accepts `BUFFERED_IO` (the default) and `DIRECT_IO`.
+
 ## Returning Errors as JSON
 
 The `errors_as_json` option can be set to obtain error information in raw JSON format. For certain errors, extra information or decomposed information is provided for easier machine processing. For example:

@@ -326,6 +326,7 @@ Configuration options come with different default [scopes]({% link docs/2.0/sql/
 | `table_function_identifier_conversion` | Configures the use of deprecated implicit conversion of unbound identifiers to strings in table function arguments. | `VARCHAR` | `DEFAULT` |
 | `temp_directory` | Set the directory to which temporary files are written. | `VARCHAR` | `⟨database_name⟩.tmp` or `.tmp` (in in-memory mode) |
 | `temp_file_encryption` | Encrypt all temporary files, if the database is encrypted. | `BOOLEAN` | `false` |
+| `temp_file_io_mode` | The IO_MODE used for temporary files (BUFFERED_IO or DIRECT_IO). DIRECT_IO bypasses the operating system's page cache. | `VARCHAR` | `BUFFERED_IO` |
 | `threads`, `worker_threads` | The number of total background threads used by the system. | `BIGINT` | # CPU cores |
 | `user`, `username` | The username to use. Kept for legacy compatibility. | `VARCHAR` |  |
 | `validate_external_file_cache` | The cache validation mode. VALIDATE_`ALL` is the default, it validates all cache entries., VALIDATE_REMOTE only validates remote cache entries. NO_VALIDATION disables cache validation. | `VARCHAR` | `VALIDATE_ALL` |
